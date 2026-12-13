@@ -14,6 +14,7 @@
   body { margin:0; background:var(--bg); color:var(--ink);
          font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
   main { max-width: 720px; margin: 0 auto; padding: 64px 22px 80px; }
+  .mark { display:block; width:64px; height:64px; margin:0 0 18px; filter: drop-shadow(0 6px 14px rgba(232,96,60,.28)); }
   .wordmark { font: 400 44px/1.1 ui-rounded, -apple-system, "SF Pro Rounded", sans-serif; letter-spacing:-.5px; margin:0; }
   .wordmark b { font-weight: 700; }
   .rule { width: 36px; height: 3px; border-radius: 2px; margin: 18px 0 14px;
@@ -31,6 +32,17 @@
 </head>
 <body>
 <main>
+  <svg class="mark" viewBox="0 0 1024 1024" role="img" aria-label="Kinway app icon">
+    <defs><linearGradient id="kw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8603c"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs>
+    <rect width="1024" height="1024" rx="230" fill="url(#kw)"/>
+    <g transform="translate(512 484) scale(.84) translate(-512 -512)" fill="none" stroke="#fff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M182 900 C242 640 512 730 512 560"/>
+      <path d="M842 900 C782 640 512 730 512 560"/>
+      <path d="M512 600 L512 440"/>
+      <circle cx="512" cy="300" r="165" fill="#fff" stroke="none"/>
+      <circle cx="512" cy="300" r="65" fill="#e8603c" stroke="none"/>
+    </g>
+  </svg>
   <h1 class="wordmark">kin<b>way</b></h1>
   <div class="rule"></div>
   <p class="tagline">Always close, wherever you are.</p>
