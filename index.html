@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinway · Support</title>
-<meta name="description" content="Help and contact for the Kinway app.">
+<title>Kinway – Family Locator & GPS</title>
+<meta name="description" content="Kinway keeps your family on one private live map, with arrival alerts, safer driving and SOS. Your data is never sold.">
 <style>
   :root { --ink:#1d1b20; --muted:#5f5a66; --accent:#e8603c; --line:#ece7ef; --bg:#fbf9fc; --card:#fff; }
   @media (prefers-color-scheme: dark) {
@@ -28,10 +28,15 @@
   p { margin: 6px 0; }
   a { color: var(--accent); }
   footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .promise { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 36px; }
+  .promise h2 { margin: 0 0 8px; font-size: 21px; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 4px 0; }
 </style>
 </head>
 <body>
 <main>
+
   <svg class="mark" viewBox="0 0 1024 1024" role="img" aria-label="Kinway app icon">
     <defs><linearGradient id="kw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8603c"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs>
     <rect width="1024" height="1024" rx="230" fill="url(#kw)"/>
@@ -46,44 +51,31 @@
   <h1 class="wordmark">kin<b>way</b></h1>
   <div class="rule"></div>
   <p class="tagline">Always close, wherever you are.</p>
+  <p style="margin:-24px 0 32px">Need help with the app? <a href="support/">Visit Support</a> or email <a href="mailto:support@getkinway.com">support@getkinway.com</a>.</p>
 
-  <div class="contact">
-    <h2>Need help?</h2>
-    <p>Email <a href="mailto:support@getkinway.com">support@getkinway.com</a> and we'll get back to you.</p>
-    <p>It helps to include your iPhone model, iOS version, and what you were doing when the problem happened.</p>
+  <div class="promise">
+    <h2>Your location is nobody's business but your family's.</h2>
+    <ul>
+      <li>We never sell your location or any of your data. Not to advertisers, not to data brokers, not to anyone.</li>
+      <li>No ads, no analytics, no tracking across apps or websites.</li>
+      <li>Only the people in your circles can see you.</li>
+      <li>Location history deletes itself after 10 days.</li>
+      <li>Pause sharing any time, or delete your account and data from inside the app.</li>
+    </ul>
   </div>
 
-  <h2>Common questions</h2>
-
-  <h3>My family can't see my location when the app is closed.</h3>
-  <p>In iPhone Settings → Kinway, set Location to <strong>Always</strong>, turn on <strong>Precise Location</strong>, and make sure <strong>Background App Refresh</strong> is on. Kinway's Settings screen shows a green check next to each one when it's set up correctly.</p>
-
-  <h3>How do I add someone to my circle?</h3>
-  <p>Open Settings → Circles &amp; invites and share your circle's invite code. The other person installs Kinway, signs in, and enters the code.</p>
-  <h3>How many people can be in a circle?</h3>
-  <p>Up to 12 people per circle, and each person can be in up to 5 circles. The free plan includes your own circle plus one shared with other people; Kinway Family lets you be in all 5. The Circles screen shows how many places are left.</p>
-
-  <h3>I'm not getting alerts.</h3>
-  <p>Check iPhone Settings → Notifications → Kinway, and make sure a Focus mode isn't silencing it. SOS and crash alerts are time-sensitive and can break through most Focus modes.</p>
-  <p>If Kinway isn't listed under Notifications at all, your iPhone hasn't asked you yet. Open Kinway and tap Allow when asked, or go to Settings → Permissions in the app and tap Turn On Notifications.</p>
-
-  <h3>Does Kinway drain my battery?</h3>
-  <p>It's designed not to. When you're not moving it relies on low-power location signals, and it only uses GPS while you're travelling. Updates are less frequent on battery and in Low Power Mode.</p>
-
-  <h3>How do I share my ETA?</h3>
-  <p>On the map, tap Share my ETA and pick where you're going. Your family sees your arrival time on their Lock Screen until you get there. It stops by itself when you arrive, or you can tap Stop. If someone doesn't see it, they should allow Live Activities for Kinway in iPhone Settings → Kinway.</p>
-
-  <h3>Can I see my family without opening the app?</h3>
-  <p>Yes. Add a Kinway widget to your Home Screen or Lock Screen: touch and hold the Home Screen, tap Edit → Add Widget, and search for Kinway. You can also ask Siri, for example “Where's Maya in Kinway?”, and add Kinway SOS to Control Center or the Action Button.</p>
-
-  <h3>How do I take a break from sharing?</h3>
-  <p>Turn off Settings → Share my location in the app. Your family will see that sharing is paused. (A circle admin can require sharing for managed members.)</p>
-
-  <h3>How do I delete my account?</h3>
-  <p>In the app, go to Settings → Delete account. This permanently removes your profile, location history, drives and alerts.</p>
+  <h2>Everything your family needs, on one live map</h2>
+  <ul>
+    <li>Live location for a private circle of up to 12 people</li>
+    <li>Alerts when someone arrives or leaves, and when they aren't where they should be yet</li>
+    <li>On My Way: your live ETA on their Lock Screen</li>
+    <li>Automatic drive detection with safety scores and replays</li>
+    <li>SOS from Siri, Control Center or the Action Button, and possible-crash detection</li>
+  </ul>
+  <p style="margin-top:22px">Coming soon to the App Store for iPhone.</p>
 
   <footer>
-    <a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms of Use</a> · © 2026 Christopher Wilkins
+    <a href="support/">Support</a> · <a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms of Use</a> · © 2026 Christopher Wilkins
   </footer>
 </main>
 </body>
