@@ -44,7 +44,7 @@
 
   <h2>Who can see your information</h2>
   <p>Kinway is built around <strong>circles</strong> — private groups you create or join with an invite code. The people in your circles can see your location, places, drives and the alerts you send. People who aren't in a circle with you can't. Leaving a circle stops sharing with it.</p>
-  <p>A circle admin can mark a member as <strong>managed</strong> (for example, a child). For managed members, admins can set family rules (such as requiring location sharing or speed alerts) and can see basic phone status, like whether location access is set to “Always”, so they know sharing is working.</p>
+  <p>A member can be <strong>managed</strong> (for example, a child). Nobody becomes managed without agreeing: when an admin asks to manage someone, that person has to accept on their own phone first, and a child who joins with a <strong>kid invite code</strong> sees “Join as a kid?” before joining. For managed members, admins can set family rules (such as requiring location sharing or speed alerts) and can see basic phone status, like whether location access is set to “Always”, so they know sharing is working. An admin can stop managing someone at any time.</p>
 
   <h2>Information we collect</h2>
   <table>
@@ -54,6 +54,7 @@
     <tr><td><strong>Precise location</strong>, including in the background when you allow “Always” access, along with speed, heading and altitude.</td><td>The core of the app: showing your family where you are, arrival and departure alerts for places, and detecting drives.</td></tr>
     <tr><td><strong>Drives</strong> — the route, distance, speeds and events such as hard braking, rapid acceleration, speeding and phone use while driving.</td><td>Drive history, safety scores, the weekly family leaderboard and trophies.</td></tr>
     <tr><td><strong>Places</strong> your circle saves (like Home or School) and <strong>alerts</strong> such as arrivals, check-ins, nudges, SOS and possible-crash alerts.</td><td>So the right people are notified at the right time.</td></tr>
+    <tr><td><strong>Alert choices</strong> — whose arrivals and departures you've chosen to get notifications for.</td><td>So you're only notified about the people you picked. Only you can see your choices.</td></tr>
     <tr><td><strong>Phone status</strong> — battery level and charging state, and whether location, notification and background settings are on.</td><td>Low-battery alerts, and so family (or admins of managed members) know whether sharing is working.</td></tr>
     <tr><td><strong>Trips you share with On My Way</strong> — where you're going, your arrival time and how far away you are.</td><td>To show your arrival time on your family's Lock Screens until you arrive.</td></tr>
     <tr><td><strong>Kinway Family purchases</strong>: which plan you bought, when it renews or ends, and Apple's transaction ID. Apple handles payment; we never see your card or billing details.</td><td>To unlock Kinway Family for you and your circles, and to keep it in step with renewals, cancellations and refunds.</td></tr>
@@ -94,13 +95,15 @@
   <h2>Your choices</h2>
   <ul>
     <li><strong>Pause sharing</strong> any time in Settings → Share my location (unless a family rule for a managed member requires it).</li>
+    <li><strong>Choose whose arrival and departure alerts you get</strong> in Settings → Alerts → Choose people. Kids are on to start with; adults only if you pick them. SOS and crash alerts always come through.</li>
+    <li><strong>Accept or decline</strong> a request to manage you. Until you accept, family rules don't apply to you.</li>
     <li><strong>Change permissions</strong> for location, motion and notifications in iPhone Settings.</li>
     <li><strong>Edit your profile</strong> in Settings, or <strong>leave a circle</strong> from Circles &amp; invites.</li>
     <li><strong>Delete your account</strong> in Settings → Delete account. This permanently removes your profile, location history, drives, alerts and push tokens. Circles where you're the only member are deleted too. If you signed in with Apple, Apple asks you to confirm and Kinway is then disconnected from your Apple ID as well. To cancel a Kinway Family subscription, go to iPhone Settings → your name → Subscriptions; deleting your account doesn't cancel it.</li>
   </ul>
 
   <h2>Children</h2>
-  <p>Kinway is meant to be used by families, including children under a parent's or guardian's supervision. A child's account should be set up and managed by their parent or guardian, who can review the child's information in the app and delete the account at any time. We don't knowingly collect information from children without a parent's involvement. If you believe that has happened, contact us and we'll delete it.</p>
+  <p>Kinway is meant to be used by families, including children under a parent's or guardian's supervision. A child's account should be set up by their parent or guardian, usually by joining the family circle with a kid invite code on the child's phone, which makes the child a managed member. The parent or guardian can review the child's information in the app and delete the account at any time. We don't knowingly collect information from children without a parent's involvement. If you believe that has happened, contact us and we'll delete it.</p>
 
   <h2>Security</h2>
   <p>Information is encrypted in transit (HTTPS), sign-in tokens are stored in the iPhone Keychain, and database access rules limit each person to their own data and their circles' data. No system is perfectly secure, but we work to protect your information and to keep only what the app needs.</p>
