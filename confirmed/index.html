@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Kinway · Email confirmed</title>
+<meta name="description" content="Your Kinway email address is confirmed.">
+<script>
+  /* Supabase sends people here after they tap the link in a sign-up email. It adds the result to the address
+     (after "#", which never reaches any server): a sign-in token on success, or an error. The page doesn't use
+     the token: people sign in in the app. It's removed from the address bar and history straight away. */
+  function readResult() {
+    if (!location.hash && !location.search) return;
+    var raw = (location.hash || "").replace(/^#/, "") + "&" + (location.search || "").replace(/^\?/, "");
+    var p = {};
+    raw.split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i > 0) p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+    });
+    var state = p.error || p.error_code ? "expired" : (p.access_token || p.type === "signup" ? "ok" : "plain");
+    document.documentElement.setAttribute("data-state", state);
+    history.replaceState(null, "", location.pathname);
+  }
+  document.documentElement.setAttribute("data-state", "plain");
+  readResult();
+  window.addEventListener("hashchange", readResult);
+</script>
+<style>
+  :root { --ink:#1d1b20; --muted:#5f5a66; --accent:#e8603c; --line:#ece7ef; --bg:#fbf9fc; --card:#fff; --ok:#2f9e5b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f2eef5; --muted:#b4adbb; --line:#2c2730; --bg:#151217; --card:#1e1a21; --ok:#4cc47e; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100%; max-width: 520px; margin: 0 auto; padding: 72px 24px 56px;
+         display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .mark { width:72px; height:72px; margin:0 0 22px; filter: drop-shadow(0 6px 14px rgba(232,96,60,.28)); }
+  .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+           margin: 0 0 18px; color: #fff; font-size: 28px; font-weight: 700; }
+  .badge.ok { background: var(--ok); }
+  .badge.warn { background: var(--accent); }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.3px; }
+  p { margin: 6px 0; color: var(--muted); }
+  .card { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+          padding: 20px 22px; margin: 28px 0 0; text-align: left; }
+  .card p { color: var(--ink); }
+  ol { margin: 8px 0 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  footer { margin-top: auto; padding-top: 40px; color: var(--muted); font-size: 14px; }
+  [data-show] { display: none; }
+  html[data-state="ok"] [data-show~="ok"],
+  html[data-state="expired"] [data-show~="expired"],
+  html[data-state="plain"] [data-show~="plain"] { display: block; }
+  html[data-state="ok"] .badge[data-show~="ok"],
+  html[data-state="expired"] .badge[data-show~="expired"] { display: grid; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 1024 1024" role="img" aria-label="Kinway app icon">
+    <defs><linearGradient id="kw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8603c"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs>
+    <rect width="1024" height="1024" rx="230" fill="url(#kw)"/>
+    <g transform="translate(512 484) scale(.84) translate(-512 -512)" fill="none" stroke="#fff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M182 900 C242 640 512 730 512 560"/>
+      <path d="M842 900 C782 640 512 730 512 560"/>
+      <path d="M512 600 L512 440"/>
+      <circle cx="512" cy="300" r="165" fill="#fff" stroke="none"/>
+      <circle cx="512" cy="300" r="65" fill="#e8603c" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="badge ok" data-show="ok" aria-hidden="true">✓</div>
+  <div class="badge warn" data-show="expired" aria-hidden="true">!</div>
+
+  <section data-show="ok plain">
+    <h1>Your email is confirmed</h1>
+    <p>Thanks! Your Kinway account is ready.</p>
+  </section>
+  <section data-show="expired">
+    <h1>This link has expired</h1>
+    <p>Confirmation links work once and expire after a while. If you've already tapped it, your email may
+       already be confirmed.</p>
+  </section>
+
+  <div class="card" data-show="ok plain">
+    <p><strong>Next:</strong> go back to Kinway on your iPhone and sign in with the same email and password.</p>
+  </div>
+  <div class="card" data-show="expired">
+    <p><strong>What to do:</strong></p>
+    <ol>
+      <li>Open Kinway on your iPhone and try signing in with your email and password.</li>
+      <li>If it says your email isn't confirmed yet, create the account again with the same email to get a new link.</li>
+    </ol>
+    <p style="margin-top:12px">Still stuck? Email <a href="mailto:support@getkinway.com">support@getkinway.com</a>.</p>
+  </div>
+
+  <footer>
+    <a href="../">Kinway home</a> · <a href="../support/">Support</a> · <a href="../privacy/">Privacy Policy</a>
+  </footer>
+</main>
+</body>
+</html>
