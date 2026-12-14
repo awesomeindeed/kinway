@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID check finished · Kinway</title>
+<meta name="description" content="Your Kinway ID check is finished.">
+<style>
+  :root { --ink:#1d1b20; --muted:#5f5a66; --accent:#e8603c; --line:#ece7ef; --bg:#fbf9fc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f2eef5; --muted:#b4adbb; --line:#2c2730; --bg:#151217; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 22px 80px; }
+  .brand { font: 600 15px/1 ui-rounded, -apple-system, "SF Pro Rounded", sans-serif; letter-spacing:.2px; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  h1 { font: 700 36px/1.15 ui-rounded, -apple-system, "SF Pro Rounded", sans-serif; margin: 14px 0 6px; }
+  .updated { color:var(--muted); margin:0 0 28px; }
+  .summary { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; margin: 0 0 36px; }
+  .summary p { margin: 6px 0; }
+  h2 { font-size: 21px; margin: 40px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  ul { padding-left: 22px; } li { margin: 4px 0; }
+  table { width:100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 15px; }
+  th, td { text-align:left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><b>kinway</b> · Always close, wherever you are.</div>
+  
+  <h1>You're all set</h1>
+  <p class="updated">ID check finished</p>
+  <p>Thanks. Go back to the Kinway app: it moves on by itself as soon as Stripe confirms the check, usually within a minute. If it doesn't, close the check page in Kinway and tap <strong>Open the ID check again</strong>.</p>
+  <p>Kinway never receives your ID or selfie. Stripe deletes them after the check; we keep only that it passed.</p>
+  <p>Questions? <a href="mailto:support@getkinway.com">support@getkinway.com</a></p>
+</main>
+<script>
+/* Spelling follows the visitor's region, like the app: American in the US, its territories and the Philippines,
+   British everywhere else. The region comes from the browser language (en-GB); if that has none (plain "en"),
+   from the time zone; if neither is known, the page stays American. Apple's own names ("Control Center",
+   Apple's license agreement) are left as Apple writes them. */
+(function () {
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  var m = /^[a-z]{2,3}(?:-[a-z]{4})?-([a-z]{2}|\d{3})\b/i.exec(lang), american;
+  if (m) {
+    american = ["US","PR","GU","VI","AS","MP","UM","PH"].indexOf(m[1].toUpperCase()) >= 0;
+  } else {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    american = !tz || /^(America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico|St_Thomas|Virgin)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Wake)|Asia\/Manila|US\/)/.test(tz)
+      || !/\//.test(tz) || /^Etc\//.test(tz);
+  }
+  if (american) return;
+  var map = { color: "colour", colors: "colours", center: "centre", recognizes: "recognises", traveling: "travelling",
+              favorite: "favourite", favorites: "favourites", behavior: "behaviour", personalized: "personalised",
+              canceled: "cancelled", canceling: "cancelling", afterward: "afterwards",
+              "right away": "straight away", "cellular data": "mobile data" };
+  var re = new RegExp("\\b(" + Object.keys(map).join("|").replace(/ /g, "\\s+") + ")\\b", "gi");
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (var n; (n = walk.nextNode());) {
+    if (n.parentNode.closest("script,style")) continue;
+    n.nodeValue = n.nodeValue.replace(re, function (w, _, i, s) {
+      if (/^center$/i.test(w) && /Control\s$/.test(s.slice(0, i))) return w;
+      var b = map[w.toLowerCase().replace(/\s+/g, " ")];
+      return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
+    });
+  }
+  document.documentElement.lang = "en-GB";
+})();
+</script>
+</body>
+</html>

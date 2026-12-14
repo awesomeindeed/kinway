@@ -34,22 +34,24 @@
 <main>
   <div class="brand"><b>kinway</b> · Always close, wherever you are.</div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 13, 2026</p>
+  <p class="updated">Last updated: December 14, 2026</p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> Kinway shares your location with the people in your circles — and only them. We don't sell your data, we don't show ads, and we don't use analytics or tracking tools. Location history is deleted after 10 days, or 30 days if you have Kinway Family. You can delete your account and data from inside the app at any time.</p>
+    <p><strong>The short version.</strong> Kinway shares your location with the people in your circles — and only them. We don't sell your data, we don't show ads, and we don't use analytics or tracking tools. Location history is deleted after 10 days, or 30 days if you have Kinway Family. You can delete your account and data from inside the app at any time. Children under 13 use Kinway only after a parent gives verified permission, and parents can see, export or delete their child's information at any time.</p>
   </div>
 
   <p>This policy explains what information the Kinway app (“Kinway”, “we”, “us”) collects, why, who can see it, and the choices you have. Kinway is developed by Christopher Wilkins, an independent developer.</p>
 
   <h2>Who can see your information</h2>
   <p>Kinway is built around <strong>circles</strong> — private groups you create or join with an invite code. The people in your circles can see your location, places, drives and the alerts you send. People who aren't in a circle with you can't. Leaving a circle stops sharing with it.</p>
-  <p>A member can be <strong>managed</strong> (for example, a child). Nobody becomes managed without agreeing: when an admin asks to manage someone, that person has to accept on their own phone first, and a child who joins with a <strong>kid invite code</strong> sees “Join as a kid?” before joining. For managed members, admins can set family rules (such as requiring location sharing or speed alerts) and can see basic phone status, like whether location access is set to “Always”, so they know sharing is working. An admin can stop managing someone at any time.</p>
+  <p>A member can be <strong>managed</strong> (for example, a child). Nobody becomes managed without agreeing: when an admin asks to manage someone, that person has to accept on their own phone first, and someone who joins with a <strong>kid invite code</strong> is managed once an admin approves them. Children under 13 are always managed (see <a href="#children">Children</a>). For managed members, admins can set family rules (such as requiring location sharing or speed alerts) and can see basic phone status, like whether location access is set to “Always”, so they know sharing is working. An admin can stop managing someone at any time.</p>
 
-  <h2>Information we collect</h2>
+  <h2 id="collect">Information we collect</h2>
   <table>
     <tr><th>What</th><th>Why</th></tr>
     <tr><td><strong>Account details</strong> — your email address, and your name if you choose to share it through Sign in with Apple. Apple may give us a private relay email instead of your real one.</td><td>To create and sign in to your account.</td></tr>
+    <tr><td><strong>Your birth month and year</strong>, which everyone is asked once. Nobody in your circles can see it. When a parent approves a child's kid code, the parent's answer to “How old is your child?” too.</td><td>To tell whether you're under 13, so a parent's permission comes first (see <a href="#children">Children</a>).</td></tr>
+    <tr><td><strong>Parental permission records</strong> — for each child under 13: which parent or guardian gave permission, when, how they were verified (ID check or signed form), and which version of our notice they saw. For an ID check we receive only whether it passed, never the ID or selfie.</td><td>To show that a parent agreed, as the law requires, and to let that parent manage their child's information.</td></tr>
     <tr><td><strong>Profile</strong> — display name, photo or emoji, color, optional phone number, and vehicle type, color and nickname.</td><td>So your family recognizes you on the map, and can call you.</td></tr>
     <tr><td><strong>Precise location</strong>, including in the background when you allow “Always” access, along with speed, heading and altitude.</td><td>The core of the app: showing your family where you are, arrival and departure alerts for places, and detecting drives.</td></tr>
     <tr><td><strong>Drives</strong> — the route, distance, speeds and events such as hard braking, rapid acceleration, speeding and phone use while driving.</td><td>Drive history, safety scores, the weekly family leaderboard and trophies.</td></tr>
@@ -84,12 +86,15 @@
     <li><strong>On My Way trips:</strong> 2 days, then deleted automatically.</li>
     <li><strong>Everything else:</strong> until you delete your account.</li>
   </ul>
+  <p><strong>For children under 13</strong> we keep less, for less time: location history, alerts and On My Way trips as above; drives for 12 months; nothing at all until a parent gives permission. A child's account is deleted if a parent hasn't given permission within 7 days, if it isn't used for 12 months, or when the parent deletes it. Parental permission records are kept after an account is deleted, as proof that permission was given.</p>
+  <p>This section is our written data retention policy: we keep each kind of information only for the purpose described in <a href="#collect">Information we collect</a>, only for as long as shown here, and never indefinitely.</p>
 
   <h2>Who we share it with</h2>
   <p>We never sell or rent your information, and we don't share it for advertising. We use a small number of service providers to run the app:</p>
   <ul>
     <li><strong>Supabase</strong> — hosts our database and sign-in. Your data is encrypted in transit and protected by access rules so only you and your circles can read it.</li>
     <li><strong>Apple</strong> — Sign in with Apple, push notifications (Apple Push Notification service, which carries each alert's text and the sender's first name, initials, emoji and color), and Apple Maps, which turns locations into street addresses and shows the map. These requests are handled under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+    <li><strong>Stripe</strong> — only when a parent chooses to verify with an ID: Stripe Identity checks the parent's photo ID and selfie, tells us whether the check passed and that the person is an adult, and then deletes the images at our request. Kinway never receives the ID or the selfie. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</li>
   </ul>
   <p>We may disclose information if required by law, or to protect someone's safety in an emergency.</p>
 
@@ -105,8 +110,17 @@
     <li><strong>Delete your account</strong> in Settings → Delete account. This permanently removes your profile, location history, drives, alerts and push tokens. Circles where you're the only member are deleted too. If you signed in with Apple, Apple asks you to confirm and Kinway is then disconnected from your Apple ID as well. To cancel a Kinway Family subscription, go to iPhone Settings → your name → Subscriptions; deleting your account doesn't cancel it.</li>
   </ul>
 
-  <h2>Children</h2>
-  <p>Kinway is meant to be used by families, including children under a parent's or guardian's supervision. A child's account should be set up by their parent or guardian, usually by joining the family circle with a kid invite code on the child's phone, which makes the child a managed member. The parent or guardian can review the child's information in the app and delete the account at any time. We don't knowingly collect information from children without a parent's involvement. If you believe that has happened, contact us and we'll delete it.</p>
+  <h2 id="children">Children</h2>
+  <p>Kinway is for families, and children under 13 can use it only with a parent's or legal guardian's verified permission, as the U.S. Children's Online Privacy Protection Act (COPPA) requires. This is how it works:</p>
+  <ul>
+    <li><strong>Everyone is asked their birth month and year</strong> when they sign up. If someone is under 13, Kinway stops there: we don't collect their location or anything else beyond a first name, and nothing is shared, until a parent says yes.</li>
+    <li><strong>The parent says yes in their own Kinway app.</strong> The child enters a kid code from a parent's circle. The parent, who must be an adult admin of that circle with Kinway Family, confirms they're the child's parent or legal guardian, reads a notice explaining exactly what we collect from the child and why, and verifies with a photo ID and selfie (through Stripe) or by sending us a signed consent form.</li>
+    <li><strong>What we collect from a child</strong>, once a parent agrees: a first name or nickname, an emoji or photo if the parent allows it, precise location (including in the background), phone status such as battery and location settings, place arrivals and departures, and alerts the child sends such as SOS. We never collect a child's phone number. Children can't create circles, be admins or join as guests, and they're always managed members, so family rules apply to their phone.</li>
+    <li><strong>Who sees it:</strong> only the people in the circles the child joins, and our service providers listed above, who process it for us. We don't sell children's information, show them ads or use analytics, and we don't share it with anyone else.</li>
+    <li><strong>Parents are in control.</strong> In Settings → Your kids, the parent who gave permission can see what we have about their child, export it, stop collection (which erases the child's location history, drives and alerts and removes them from every circle), or delete the child's account. A parent can also do any of this, or ask questions, by emailing <a href="mailto:support@getkinway.com">support@getkinway.com</a>; we'll confirm you're the parent before acting.</li>
+    <li><strong>If we learn a child is under 13 without permission</strong> (for example, a parent tells us), we stop collecting their information and delete it, unless a parent gives permission.</li>
+  </ul>
+  <p>Teens 13 to 17 can use Kinway on their own; a parent can manage them only if the teen agrees, or if they joined with a kid code an admin approved.</p>
 
   <h2>Security</h2>
   <p>Information is encrypted in transit (HTTPS), sign-in tokens are stored in the iPhone Keychain, and database access rules limit each person to their own data and their circles' data. No system is perfectly secure, but we work to protect your information and to keep only what the app needs.</p>

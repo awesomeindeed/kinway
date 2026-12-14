@@ -214,7 +214,7 @@
   .privacy .big { font: 700 clamp(30px, 4.6vw, 54px)/1.12 var(--round); letter-spacing: -.02em; max-width: 900px; margin: 0 auto; }
   .privacy .big em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .privacy .lede { margin: 22px auto 52px; }
-  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align:left; }
+  .cards { display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px; text-align:left; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
   .card .ic { width: 44px; height: 44px; border-radius: 14px; display:grid; place-items:center; background: var(--grad); color:#fff; margin-bottom: 16px; }
   .card .ic svg { width: 22px; height: 22px; }
@@ -288,6 +288,13 @@
   /* ---------- Reveal on scroll ---------- */
   .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
+  /* Nav links land with the section's content just under the sticky nav (64px + a 28px gap), not after
+     the section's own top padding. Each value is (64 + 28) minus that section's padding-top. */
+  #features, #pricing { scroll-margin-top: -12px; }   /* padding 104 */
+  #driving, #privacy { scroll-margin-top: -20px; }    /* padding 112 */
+  #download { scroll-margin-top: -28px; }             /* padding 120 */
+  @media (max-width: 900px) { #features, #driving, #privacy { scroll-margin-top: 20px; } }  /* padding 72 */
+  @media (max-width: 820px) { #pricing { scroll-margin-top: 20px; } }                      /* padding 72 */
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -466,6 +473,7 @@
         <div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-9.3-5M6 8c0 7-3 9-3 9h14M10.3 21a1.9 1.9 0 003.4 0M2 2l20 20"/></svg></span><h3>Quiet mode</h3><p>Stop announcing your comings and goings. Your circle can still see where you are.</p></div>
         <div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2"/></svg></span><h3>Approximate location</h3><p>For a while, share a shaded area instead of your exact spot. The blurring happens on our server, never on anyone else's phone.</p></div>
         <div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span><h3>Yours to pause or delete</h3><p>Pause sharing any time, or delete your account and data from inside the app. History deletes itself after 10 days, or 30 with Kinway Family.</p></div>
+        <div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Kids under 13, done right</h3><p>Nothing is collected from a child until a parent says yes and verifies it's really them. Parents can see, export or delete their child's data any time.</p></div>
       </div>
       <p class="reveal" style="margin-top:32px"><a href="privacy/">Read the Privacy Policy</a></p>
     </div>
@@ -493,7 +501,7 @@
       <div class="head reveal">
         <span class="eyebrow">Pricing</span>
         <h2>Safety stays free.</h2>
-        <p class="lede">Everything that keeps your family safe is free for everyone. Kinway Family adds more, and one subscription covers everyone in your circles.</p>
+        <p class="lede">The live map, alerts, SOS and crash detection are free for everyone. Kinway Family adds more, including kids under 13, and one subscription covers everyone in your circles.</p>
       </div>
       <div class="plans">
         <div class="plan reveal">
@@ -501,6 +509,7 @@
           <p class="sub">For every family, forever.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>The live map, for a circle of up to 12</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Kids 13 and up, with family rules</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited places with arrival and departure alerts</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>“Not there yet” alerts and check-ins</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SOS and possible-crash detection</li>
@@ -515,6 +524,7 @@
           <h3>Kinway Family</h3>
           <p class="sub">Everything in Free, plus:</p>
           <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Kids under 13, with the parent check the law requires</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>On My Way: your ETA on their Lock Screen</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Every drive's full report and replay</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Speed alerts</li>
