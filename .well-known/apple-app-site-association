@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YBTQP6565T.com.wilkins.familycircle"],
+        "components": [
+          { "/": "/confirmed/*", "?": { "token_hash": "?*" }, "comment": "Confirm-your-email links open Kinway" },
+          { "/": "/reset/*", "?": { "token_hash": "?*" }, "comment": "Password-reset links open Kinway" }
+        ]
+      }
+    ]
+  }
+}

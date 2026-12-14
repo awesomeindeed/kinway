@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Kinway · Choose a new password</title>
+<meta name="description" content="Choose a new password for your Kinway account.">
+<script>
+  /* The link in Kinway's password-reset email points here: ?token_hash=…&type=recovery. On an iPhone with Kinway
+     installed, iOS opens the app instead (Universal Link) and the app asks for the new password. Anywhere else
+     this page does it. The one-time token is used only when the person saves a password (so email scanners that
+     open links can't use it up), the token is removed from the address bar at once, and the short-lived sign-in
+     Supabase returns is used only to save the password, then dropped. */
+  var SUPABASE = "https://cwakfcgraniufbzsswkk.supabase.co";
+  var PUBLISHABLE_KEY = "sb_publishable_baNh6enpqk3YjqIXkyisvQ_hxhieL_X"; // public by design; data is protected by row-level security
+  var SYMBOLS = "!@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~";
+  var pendingToken = null;
+  function setState(s) { document.documentElement.setAttribute("data-state", s); }
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var h = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+    if (q.get("token_hash") && q.get("type") === "recovery") { pendingToken = q.get("token_hash"); setState("form"); }
+    else if (h.get("error") || h.get("error_code")) setState("expired");
+    else setState("plain");
+    if (location.search || location.hash) history.replaceState(null, "", location.pathname);
+  })();
+
+  // Same rule as Supabase and the app: 8+ characters, lowercase, uppercase, digit and symbol.
+  function rules(pw, again) {
+    return {
+      length: pw.length >= 8,
+      cases: /[a-z]/.test(pw) && /[A-Z]/.test(pw),
+      digit: /[0-9]/.test(pw),
+      symbol: pw.split("").some(function (c) { return SYMBOLS.indexOf(c) >= 0; }),
+      match: again.length > 0 && again === pw
+    };
+  }
+  function checkRules() {
+    var r = rules(document.getElementById("pw").value, document.getElementById("again").value), ok = true;
+    Object.keys(r).forEach(function (k) {
+      document.querySelector('[data-rule="' + k + '"]').classList.toggle("met", r[k]);
+      ok = ok && r[k];
+    });
+    document.getElementById("save").disabled = !ok;
+  }
+  function savePassword(event) {
+    event.preventDefault();
+    var pw = document.getElementById("pw").value, button = document.getElementById("save");
+    if (!pendingToken) return;
+    button.disabled = true;
+    button.textContent = "Saving…";
+    var headers = { "apikey": PUBLISHABLE_KEY, "Content-Type": "application/json" };
+    fetch(SUPABASE + "/auth/v1/verify", { method: "POST", headers: headers,
+      body: JSON.stringify({ type: "recovery", token_hash: pendingToken }) })
+      .then(function (r) { if (!r.ok) throw "expired"; return r.json(); })
+      .then(function (session) {
+        pendingToken = null;
+        return fetch(SUPABASE + "/auth/v1/user", { method: "PUT",
+          headers: Object.assign({ "Authorization": "Bearer " + session.access_token }, headers),
+          body: JSON.stringify({ password: pw }) })
+          .then(function (r) {
+            // Sign that short session out again: the person signs in in the app.
+            fetch(SUPABASE + "/auth/v1/logout", { method: "POST",
+              headers: Object.assign({ "Authorization": "Bearer " + session.access_token }, headers) });
+            if (!r.ok) return r.json().then(function (e) { throw (e && (e.msg || e.message)) || "failed"; });
+            setState("done");
+          });
+      })
+      .catch(function (e) {
+        if (e === "expired") { setState("expired"); return; }
+        document.getElementById("error").textContent = typeof e === "string" && e !== "failed"
+          ? e : "Something went wrong. Please try again.";
+        button.textContent = "Save password";
+        checkRules();
+      });
+  }
+</script>
+<style>
+  :root { --ink:#1d1b20; --muted:#5f5a66; --accent:#e8603c; --line:#ece7ef; --bg:#fbf9fc; --card:#fff; --ok:#2f9e5b; --field:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f2eef5; --muted:#b4adbb; --line:#2c2730; --bg:#151217; --card:#1e1a21; --ok:#4cc47e; --field:#151217; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100%; max-width: 520px; margin: 0 auto; padding: 72px 24px 56px;
+         display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .mark { width:72px; height:72px; margin:0 0 22px; filter: drop-shadow(0 6px 14px rgba(232,96,60,.28)); }
+  .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+           margin: 0 0 18px; color: #fff; font-size: 28px; font-weight: 700; }
+  .badge.ok { background: var(--ok); }
+  .badge.warn { background: var(--accent); }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.3px; }
+  p { margin: 6px 0; color: var(--muted); }
+  .card { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+          padding: 20px 22px; margin: 28px 0 0; text-align: left; }
+  .card p { color: var(--ink); }
+  form { width: 100%; margin: 24px 0 0; text-align: left; }
+  label { display: block; font-size: 15px; font-weight: 600; margin: 14px 0 6px; }
+  input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--field);
+          color: var(--ink); font: 17px -apple-system, BlinkMacSystemFont, sans-serif; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  ul.rules { list-style: none; padding: 0; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  ul.rules li::before { content: "○"; display: inline-block; width: 1.4em; }
+  ul.rules li.met { color: var(--ink); }
+  ul.rules li.met::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .button { display: block; width: 100%; margin: 24px 0 0; padding: 16px 20px; border: 0; border-radius: 16px;
+            font: 600 17px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #fff; cursor: pointer;
+            background: linear-gradient(90deg, #e8603c, #f5a524); box-shadow: 0 8px 22px rgba(232,96,60,.3); }
+  .button:disabled { opacity: .5; cursor: default; box-shadow: none; }
+  #error { color: var(--accent); margin-top: 12px; min-height: 1.6em; }
+  a { color: var(--accent); }
+  footer { margin-top: auto; padding-top: 40px; color: var(--muted); font-size: 14px; }
+  [data-show] { display: none; }
+  html[data-state="form"] [data-show~="form"],
+  html[data-state="done"] [data-show~="done"],
+  html[data-state="expired"] [data-show~="expired"],
+  html[data-state="plain"] [data-show~="plain"] { display: block; }
+  html[data-state="done"] .badge[data-show~="done"],
+  html[data-state="expired"] .badge[data-show~="expired"] { display: grid; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 1024 1024" role="img" aria-label="Kinway app icon">
+    <defs><linearGradient id="kw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8603c"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs>
+    <rect width="1024" height="1024" rx="230" fill="url(#kw)"/>
+    <g transform="translate(512 484) scale(.84) translate(-512 -512)" fill="none" stroke="#fff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M182 900 C242 640 512 730 512 560"/>
+      <path d="M842 900 C782 640 512 730 512 560"/>
+      <path d="M512 600 L512 440"/>
+      <circle cx="512" cy="300" r="165" fill="#fff" stroke="none"/>
+      <circle cx="512" cy="300" r="65" fill="#e8603c" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="badge ok" data-show="done" aria-hidden="true">✓</div>
+  <div class="badge warn" data-show="expired" aria-hidden="true">!</div>
+
+  <section data-show="form">
+    <h1>Choose a new password</h1>
+    <p>For your Kinway account.</p>
+    <form onsubmit="savePassword(event)" oninput="checkRules()">
+      <label for="pw">New password</label>
+      <input id="pw" type="password" autocomplete="new-password" required>
+      <label for="again">Type it again</label>
+      <input id="again" type="password" autocomplete="new-password" required>
+      <ul class="rules" aria-live="polite">
+        <li data-rule="length">At least 8 characters</li>
+        <li data-rule="cases">A capital and a lowercase letter</li>
+        <li data-rule="digit">A number</li>
+        <li data-rule="symbol">A symbol, like ! # or -</li>
+        <li data-rule="match">Both match</li>
+      </ul>
+      <button id="save" class="button" type="submit" disabled>Save password</button>
+      <div id="error" role="alert"></div>
+    </form>
+  </section>
+
+  <section data-show="done">
+    <h1>Password changed</h1>
+    <p>Open Kinway on your iPhone and sign in with your email and new password.</p>
+  </section>
+
+  <section data-show="expired">
+    <h1>This link has expired</h1>
+    <p>Reset links work once and expire after an hour.</p>
+    <div class="card">
+      <p>Open Kinway, tap <strong>Sign in</strong>, then <strong>Forgot password?</strong> to get a new link.</p>
+      <p style="margin-top:12px">Still stuck? Email <a href="mailto:support@getkinway.com">support@getkinway.com</a>.</p>
+    </div>
+  </section>
+
+  <section data-show="plain">
+    <h1>Reset your password</h1>
+    <p>Open Kinway on your iPhone, tap <strong>Sign in</strong>, then <strong>Forgot password?</strong>. We'll email you a link that brings you here.</p>
+  </section>
+
+  <footer>
+    <a href="../">Kinway home</a> · <a href="../support/">Support</a> · <a href="../privacy/">Privacy Policy</a>
+  </footer>
+</main>
+</body>
+</html>
