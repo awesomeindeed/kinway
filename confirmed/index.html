@@ -8,16 +8,9 @@
 <title>Kinway · Email confirmed</title>
 <meta name="description" content="Your Kinway email address is confirmed.">
 <script>
-  /* The link in Kinway's sign-up email points here: ?token_hash=…&type=email. On an iPhone with Kinway installed,
-     iOS opens the app instead (Universal Link) and the app confirms the email. Anywhere else this page does it,
-     but only when the person taps the button: email scanners that open links on their own can't use up the
-     one-time link. Older emails sent people here after Supabase had already confirmed them, with the result
-     after "#" (a sign-in token, or an error). Tokens are removed from the address bar and history at once,
-     and the sign-in token Supabase returns is never kept. */
-  var SUPABASE = "https://cwakfcgraniufbzsswkk.supabase.co";
-  var PUBLISHABLE_KEY = "sb_publishable_baNh6enpqk3YjqIXkyisvQ_hxhieL_X"; // public by design; data is protected by row-level security
-  var pendingToken = null;
-  function setState(s) { document.documentElement.setAttribute("data-state", s); }
+  /* Supabase sends people here after they tap the link in a sign-up email. It adds the result to the address
+     (after "#", which never reaches any server): a sign-in token on success, or an error. The page doesn't use
+     the token: people sign in in the app. It's removed from the address bar and history straight away. */
   function readResult() {
     if (!location.hash && !location.search) return;
     var raw = (location.hash || "").replace(/^#/, "") + "&" + (location.search || "").replace(/^\?/, "");
@@ -26,25 +19,11 @@
       var i = kv.indexOf("=");
       if (i > 0) p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
     });
-    var state;
-    if (p.token_hash) { pendingToken = p.token_hash; state = "confirm"; }
-    else state = p.error || p.error_code ? "expired" : (p.access_token || p.type === "signup" ? "ok" : "plain");
-    setState(state);
+    var state = p.error || p.error_code ? "expired" : (p.access_token || p.type === "signup" ? "ok" : "plain");
+    document.documentElement.setAttribute("data-state", state);
     history.replaceState(null, "", location.pathname);
   }
-  function confirmEmail(button) {
-    if (!pendingToken) return;
-    button.disabled = true;
-    button.textContent = "Confirming…";
-    fetch(SUPABASE + "/auth/v1/verify", {
-      method: "POST",
-      headers: { "apikey": PUBLISHABLE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "email", token_hash: pendingToken })
-    }).then(function (r) { setState(r.ok ? "ok" : "expired"); })
-      .catch(function () { setState("expired"); })
-      .then(function () { pendingToken = null; });
-  }
-  setState("plain");
+  document.documentElement.setAttribute("data-state", "plain");
   readResult();
   window.addEventListener("hashchange", readResult);
 </script>
@@ -76,12 +55,7 @@
   [data-show] { display: none; }
   html[data-state="ok"] [data-show~="ok"],
   html[data-state="expired"] [data-show~="expired"],
-  html[data-state="plain"] [data-show~="plain"],
-  html[data-state="confirm"] [data-show~="confirm"] { display: block; }
-  .button { display: block; width: 100%; margin: 28px 0 0; padding: 16px 20px; border: 0; border-radius: 16px;
-            font: 600 17px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #fff; cursor: pointer;
-            background: linear-gradient(90deg, #e8603c, #f5a524); box-shadow: 0 8px 22px rgba(232,96,60,.3); }
-  .button:disabled { opacity: .6; cursor: default; }
+  html[data-state="plain"] [data-show~="plain"] { display: block; }
   html[data-state="ok"] .badge[data-show~="ok"],
   html[data-state="expired"] .badge[data-show~="expired"] { display: grid; }
 </style>
@@ -103,11 +77,6 @@
   <div class="badge ok" data-show="ok" aria-hidden="true">✓</div>
   <div class="badge warn" data-show="expired" aria-hidden="true">!</div>
 
-  <section data-show="confirm">
-    <h1>Confirm your email</h1>
-    <p>Tap the button to finish setting up your Kinway account.</p>
-    <button class="button" type="button" onclick="confirmEmail(this)">Confirm my email</button>
-  </section>
   <section data-show="ok plain">
     <h1>Your email is confirmed</h1>
     <p>Thanks! Your Kinway account is ready.</p>
