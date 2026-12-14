@@ -50,11 +50,11 @@
   <table>
     <tr><th>What</th><th>Why</th></tr>
     <tr><td><strong>Account details</strong> — your email address, and your name if you choose to share it through Sign in with Apple. Apple may give us a private relay email instead of your real one.</td><td>To create and sign in to your account.</td></tr>
-    <tr><td><strong>Profile</strong> — display name, photo or emoji, colour, optional phone number, and vehicle type, colour and nickname.</td><td>So your family recognises you on the map, and can call you.</td></tr>
+    <tr><td><strong>Profile</strong> — display name, photo or emoji, color, optional phone number, and vehicle type, color and nickname.</td><td>So your family recognizes you on the map, and can call you.</td></tr>
     <tr><td><strong>Precise location</strong>, including in the background when you allow “Always” access, along with speed, heading and altitude.</td><td>The core of the app: showing your family where you are, arrival and departure alerts for places, and detecting drives.</td></tr>
     <tr><td><strong>Drives</strong> — the route, distance, speeds and events such as hard braking, rapid acceleration, speeding and phone use while driving.</td><td>Drive history, safety scores, the weekly family leaderboard and trophies.</td></tr>
     <tr><td><strong>Places</strong> your circle saves (like Home or School) and <strong>alerts</strong> such as arrivals, check-ins, nudges, SOS and possible-crash alerts.</td><td>So the right people are notified at the right time.</td></tr>
-    <tr><td><strong>Quiet mode and approximate location settings</strong>: whether they're on, until when, and how big an area. While approximate location is on, we also keep a blurred location: the centre of a fixed square about 1, 4 or 20 miles across.</td><td>So your circle sees a shaded area instead of your exact spot, and isn't told about your comings and goings when you've asked for quiet. Locations and drives recorded while approximate stay hidden from your circle afterwards too.</td></tr>
+    <tr><td><strong>Quiet mode and approximate location settings</strong>: whether they're on, until when, and how big an area. While approximate location is on, we also keep a blurred location: the center of a fixed square about 1, 4 or 20 miles across.</td><td>So your circle sees a shaded area instead of your exact spot, and isn't told about your comings and goings when you've asked for quiet. Locations and drives recorded while approximate stay hidden from your circle afterward too.</td></tr>
     <tr><td><strong>Alert choices</strong> — whose arrivals and departures you've chosen to get notifications for.</td><td>So you're only notified about the people you picked. Only you can see your choices.</td></tr>
     <tr><td><strong>Phone status</strong> — battery level and charging state, and whether location, notification and background settings are on.</td><td>Low-battery alerts, and so family (or admins of managed members) know whether sharing is working.</td></tr>
     <tr><td><strong>Trips you share with On My Way</strong> — where you're going, your arrival time and how far away you are.</td><td>To show your arrival time on your family's Lock Screens until you arrive.</td></tr>
@@ -89,7 +89,7 @@
   <p>We never sell or rent your information, and we don't share it for advertising. We use a small number of service providers to run the app:</p>
   <ul>
     <li><strong>Supabase</strong> — hosts our database and sign-in. Your data is encrypted in transit and protected by access rules so only you and your circles can read it.</li>
-    <li><strong>Apple</strong> — Sign in with Apple, push notifications (Apple Push Notification service, which carries each alert's text and the sender's first name, initials, emoji and colour), and Apple Maps, which turns locations into street addresses and shows the map. These requests are handled under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+    <li><strong>Apple</strong> — Sign in with Apple, push notifications (Apple Push Notification service, which carries each alert's text and the sender's first name, initials, emoji and color), and Apple Maps, which turns locations into street addresses and shows the map. These requests are handled under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
   </ul>
   <p>We may disclose information if required by law, or to protect someone's safety in an emergency.</p>
 
@@ -119,5 +119,39 @@
 
   <footer>© 2026 Christopher Wilkins · Kinway · <a href="../terms/">Terms of Use</a></footer>
 </main>
+<script>
+/* Spelling follows the visitor's region, like the app: American in the US, its territories and the Philippines,
+   British everywhere else. The region comes from the browser language (en-GB); if that has none (plain "en"),
+   from the time zone; if neither is known, the page stays American. Apple's own names ("Control Center",
+   Apple's license agreement) are left as Apple writes them. */
+(function () {
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  var m = /^[a-z]{2,3}(?:-[a-z]{4})?-([a-z]{2}|\d{3})\b/i.exec(lang), american;
+  if (m) {
+    american = ["US","PR","GU","VI","AS","MP","UM","PH"].indexOf(m[1].toUpperCase()) >= 0;
+  } else {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    american = !tz || /^(America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico|St_Thomas|Virgin)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Wake)|Asia\/Manila|US\/)/.test(tz)
+      || !/\//.test(tz) || /^Etc\//.test(tz);
+  }
+  if (american) return;
+  var map = { color: "colour", colors: "colours", center: "centre", recognizes: "recognises", traveling: "travelling",
+              favorite: "favourite", favorites: "favourites", behavior: "behaviour", personalized: "personalised",
+              canceled: "cancelled", canceling: "cancelling", afterward: "afterwards",
+              "right away": "straight away", "cellular data": "mobile data" };
+  var re = new RegExp("\\b(" + Object.keys(map).join("|").replace(/ /g, "\\s+") + ")\\b", "gi");
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (var n; (n = walk.nextNode());) {
+    if (n.parentNode.closest("script,style")) continue;
+    n.nodeValue = n.nodeValue.replace(re, function (w, _, i, s) {
+      if (/^center$/i.test(w) && /Control\s$/.test(s.slice(0, i))) return w;
+      var b = map[w.toLowerCase().replace(/\s+/g, " ")];
+      return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
+    });
+  }
+  document.documentElement.lang = "en-GB";
+})();
+</script>
 </body>
 </html>

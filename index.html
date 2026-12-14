@@ -78,5 +78,39 @@
     <a href="support/">Support</a> · <a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms of Use</a> · © 2026 Christopher Wilkins
   </footer>
 </main>
+<script>
+/* Spelling follows the visitor's region, like the app: American in the US, its territories and the Philippines,
+   British everywhere else. The region comes from the browser language (en-GB); if that has none (plain "en"),
+   from the time zone; if neither is known, the page stays American. Apple's own names ("Control Center",
+   Apple's license agreement) are left as Apple writes them. */
+(function () {
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  var m = /^[a-z]{2,3}(?:-[a-z]{4})?-([a-z]{2}|\d{3})\b/i.exec(lang), american;
+  if (m) {
+    american = ["US","PR","GU","VI","AS","MP","UM","PH"].indexOf(m[1].toUpperCase()) >= 0;
+  } else {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    american = !tz || /^(America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico|St_Thomas|Virgin)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Wake)|Asia\/Manila|US\/)/.test(tz)
+      || !/\//.test(tz) || /^Etc\//.test(tz);
+  }
+  if (american) return;
+  var map = { color: "colour", colors: "colours", center: "centre", recognizes: "recognises", traveling: "travelling",
+              favorite: "favourite", favorites: "favourites", behavior: "behaviour", personalized: "personalised",
+              canceled: "cancelled", canceling: "cancelling", afterward: "afterwards",
+              "right away": "straight away", "cellular data": "mobile data" };
+  var re = new RegExp("\\b(" + Object.keys(map).join("|").replace(/ /g, "\\s+") + ")\\b", "gi");
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (var n; (n = walk.nextNode());) {
+    if (n.parentNode.closest("script,style")) continue;
+    n.nodeValue = n.nodeValue.replace(re, function (w, _, i, s) {
+      if (/^center$/i.test(w) && /Control\s$/.test(s.slice(0, i))) return w;
+      var b = map[w.toLowerCase().replace(/\s+/g, " ")];
+      return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
+    });
+  }
+  document.documentElement.lang = "en-GB";
+})();
+</script>
 </body>
 </html>

@@ -60,7 +60,7 @@
 
   <h3>How do I add someone to my circle?</h3>
   <p>Open Settings → Circles &amp; invites and share your circle's invite code. The other person installs Kinway, signs in, and enters the code.</p>
-  <p>Adding a child? Admins can switch the invite card to <strong>Child</strong> and make a kid code (it starts with K). Enter it on your child's phone: they join as a managed member, so your family rules apply to that phone straight away.</p>
+  <p>Adding a child? Admins can switch the invite card to <strong>Child</strong> and make a kid code (it starts with K). Enter it on your child's phone: they join as a managed member, so your family rules apply to that phone right away.</p>
 
   <h3>What does “managed” mean?</h3>
   <p>Managed members (usually kids) follow the circle's family rules, such as always sharing location or keeping drive detection on, and admins are told if those settings get switched off on their phone. Nobody becomes managed without agreeing: kids join with a kid code, and when an admin asks to manage someone already in the circle, that person gets a request to accept or decline. An admin can stop managing someone at any time.</p>
@@ -75,7 +75,7 @@
   <p>If Kinway isn't listed under Notifications at all, your iPhone hasn't asked you yet. Open Kinway and tap Allow when asked, or go to Settings → Permissions in the app and tap Turn On Notifications.</p>
 
   <h3>Does Kinway drain my battery?</h3>
-  <p>It's designed not to. When you're not moving it relies on low-power location signals, and it only uses GPS while you're travelling. Updates are less frequent on battery and in Low Power Mode.</p>
+  <p>It's designed not to. When you're not moving it relies on low-power location signals, and it only uses GPS while you're traveling. Updates are less frequent on battery and in Low Power Mode.</p>
 
   <h3>How do I share my ETA?</h3>
   <p>Sharing your ETA comes with Kinway Family. On the map, tap Share my ETA and pick where you're going. Your family sees your arrival time on their Lock Screen until you get there. It stops by itself when you arrive, or you can tap Stop. If someone doesn't see it, they should allow Live Activities for Kinway in iPhone Settings → Kinway.</p>
@@ -93,7 +93,7 @@
   <p>Yes. Turn on <strong>Quiet mode</strong> in Settings → Sharing. Your circle isn't notified when you arrive at or leave a place, or land after a flight, and those aren't saved in the Alerts list. They can still open Kinway and see where you are, and your name shows “Quiet” so nobody waits for an alert that isn't coming. SOS, crash and low-battery alerts still go out.</p>
 
   <h3>Can I share roughly where I am instead of my exact spot?</h3>
-  <p>Yes. Turn on <strong>Approximate location</strong> in Settings → Sharing and choose how big an area (about 1, 4 or 20 miles across) and for how long. Your circle sees a shaded area instead of your pin, with no trail, speed or drive routes. Kinway's server does the blurring, so your exact location never reaches anyone else's phone. An SOS or a possible crash turns it off straight away so help can find you.</p>
+  <p>Yes. Turn on <strong>Approximate location</strong> in Settings → Sharing and choose how big an area (about 1, 4 or 20 miles across) and for how long. Your circle sees a shaded area instead of your pin, with no trail, speed or drive routes. Kinway's server does the blurring, so your exact location never reaches anyone else's phone. An SOS or a possible crash turns it off right away so help can find you.</p>
   <p>Kids (managed members) can use Quiet mode or approximate location only if an admin allows it in the family rules, and admins are told when they turn it on.</p>
 
   <h3>How do I take a break from sharing?</h3>
@@ -107,5 +107,39 @@
     <a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Use</a> · © 2026 Christopher Wilkins
   </footer>
 </main>
+<script>
+/* Spelling follows the visitor's region, like the app: American in the US, its territories and the Philippines,
+   British everywhere else. The region comes from the browser language (en-GB); if that has none (plain "en"),
+   from the time zone; if neither is known, the page stays American. Apple's own names ("Control Center",
+   Apple's license agreement) are left as Apple writes them. */
+(function () {
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  var m = /^[a-z]{2,3}(?:-[a-z]{4})?-([a-z]{2}|\d{3})\b/i.exec(lang), american;
+  if (m) {
+    american = ["US","PR","GU","VI","AS","MP","UM","PH"].indexOf(m[1].toUpperCase()) >= 0;
+  } else {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    american = !tz || /^(America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico|St_Thomas|Virgin)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Wake)|Asia\/Manila|US\/)/.test(tz)
+      || !/\//.test(tz) || /^Etc\//.test(tz);
+  }
+  if (american) return;
+  var map = { color: "colour", colors: "colours", center: "centre", recognizes: "recognises", traveling: "travelling",
+              favorite: "favourite", favorites: "favourites", behavior: "behaviour", personalized: "personalised",
+              canceled: "cancelled", canceling: "cancelling", afterward: "afterwards",
+              "right away": "straight away", "cellular data": "mobile data" };
+  var re = new RegExp("\\b(" + Object.keys(map).join("|").replace(/ /g, "\\s+") + ")\\b", "gi");
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (var n; (n = walk.nextNode());) {
+    if (n.parentNode.closest("script,style")) continue;
+    n.nodeValue = n.nodeValue.replace(re, function (w, _, i, s) {
+      if (/^center$/i.test(w) && /Control\s$/.test(s.slice(0, i))) return w;
+      var b = map[w.toLowerCase().replace(/\s+/g, " ")];
+      return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
+    });
+  }
+  document.documentElement.lang = "en-GB";
+})();
+</script>
 </body>
 </html>

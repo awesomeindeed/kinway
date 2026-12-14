@@ -37,14 +37,14 @@
   <p class="updated">Last updated: December 13, 2026</p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> Kinway helps families share where they are. It is <strong>not an emergency service</strong>: in an emergency, call 911 (or your local emergency number). Only share and view location with people who have agreed to it. Kinway Family is a subscription billed by Apple, and you can cancel it any time in your Apple ID settings.</p>
+    <p><strong>The short version.</strong> Kinway helps families share where they are. It is <strong>not an emergency service</strong>: in an emergency, call 911 (or your local emergency number). Only share and view location with people who have agreed to it. Kinway Family is a subscription billed by Apple, and you can cancel it any time in your Apple Account settings.</p>
   </div>
 
   <p>These terms are between you and Christopher Wilkins, the developer of Kinway (“we”, “us”). By using Kinway you agree to them and to our <a href="../privacy/">Privacy Policy</a>. Your use of the app itself is also covered by <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s standard license agreement</a>. If these terms and Apple’s agreement differ, Apple’s agreement controls how the app is licensed, and these terms cover how the Kinway service works.</p>
 
   <h2>1. Kinway is not an emergency service</h2>
   <ul>
-    <li>SOS, crash detection, arrival alerts, “not there yet” alerts, low-battery alerts and On My Way are conveniences. They depend on phones, batteries, location access, mobile data, Apple’s notification service and our servers, any of which can be slow, inaccurate or unavailable.</li>
+    <li>SOS, crash detection, arrival alerts, “not there yet” alerts, low-battery alerts and On My Way are conveniences. They depend on phones, batteries, location access, cellular data, Apple’s notification service and our servers, any of which can be slow, inaccurate or unavailable.</li>
     <li>Alerts can arrive late or not at all. Locations can be out of date or wrong. Crash detection can miss a crash or report one that didn’t happen.</li>
     <li><strong>Kinway does not contact emergency services for you.</strong> In an emergency, call 911 or your local emergency number. Don’t rely on Kinway to keep anyone safe.</li>
   </ul>
@@ -75,7 +75,7 @@
   <ul>
     <li>Kinway Family is an auto-renewing subscription, offered monthly or yearly at the price shown in the app before you buy. The yearly plan may include a free trial; if you don’t cancel before the trial ends, it becomes a paid subscription.</li>
     <li>Payment is charged to your Apple ID at confirmation of purchase. The subscription renews automatically unless you turn off auto-renew at least 24 hours before the end of the current period, and your account is charged for renewal within 24 hours before the period ends.</li>
-    <li>Manage or cancel any time in iPhone Settings → your name → Subscriptions. Cancelling stops the next renewal; you keep Kinway Family until the end of the period you paid for.</li>
+    <li>Manage or cancel any time in iPhone Settings → your name → Subscriptions. Canceling stops the next renewal; you keep Kinway Family until the end of the period you paid for.</li>
     <li>One subscription unlocks Kinway Family for everyone in the subscriber’s circles, whether or not they’re family.</li>
     <li>A circle can have up to 12 people, and each person can be in up to 5 circles. We may change these limits; if we lower them, nobody already in a circle will be removed.</li>
     <li>Apple handles all payments and refunds. To ask for a refund, visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
@@ -99,5 +99,39 @@
 
   <footer>Kinway · <a href="../">Support</a> · <a href="../privacy/">Privacy Policy</a></footer>
 </main>
+<script>
+/* Spelling follows the visitor's region, like the app: American in the US, its territories and the Philippines,
+   British everywhere else. The region comes from the browser language (en-GB); if that has none (plain "en"),
+   from the time zone; if neither is known, the page stays American. Apple's own names ("Control Center",
+   Apple's license agreement) are left as Apple writes them. */
+(function () {
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  var m = /^[a-z]{2,3}(?:-[a-z]{4})?-([a-z]{2}|\d{3})\b/i.exec(lang), american;
+  if (m) {
+    american = ["US","PR","GU","VI","AS","MP","UM","PH"].indexOf(m[1].toUpperCase()) >= 0;
+  } else {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    american = !tz || /^(America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico|St_Thomas|Virgin)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Wake)|Asia\/Manila|US\/)/.test(tz)
+      || !/\//.test(tz) || /^Etc\//.test(tz);
+  }
+  if (american) return;
+  var map = { color: "colour", colors: "colours", center: "centre", recognizes: "recognises", traveling: "travelling",
+              favorite: "favourite", favorites: "favourites", behavior: "behaviour", personalized: "personalised",
+              canceled: "cancelled", canceling: "cancelling", afterward: "afterwards",
+              "right away": "straight away", "cellular data": "mobile data" };
+  var re = new RegExp("\\b(" + Object.keys(map).join("|").replace(/ /g, "\\s+") + ")\\b", "gi");
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (var n; (n = walk.nextNode());) {
+    if (n.parentNode.closest("script,style")) continue;
+    n.nodeValue = n.nodeValue.replace(re, function (w, _, i, s) {
+      if (/^center$/i.test(w) && /Control\s$/.test(s.slice(0, i))) return w;
+      var b = map[w.toLowerCase().replace(/\s+/g, " ")];
+      return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
+    });
+  }
+  document.documentElement.lang = "en-GB";
+})();
+</script>
 </body>
 </html>
