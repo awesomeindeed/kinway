@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-launch="soon">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
     --accent:#e8603c; --accent-ink:#c4441f; --amber:#f5a524; --coral:#e8505a;
     --night:#1c0a0e; --wine:#3a1418; --ember:#5c201c;
     --grad: linear-gradient(135deg, #f08a3c 0%, #e8603c 45%, #e8505a 100%);
-    --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --round: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     --shadow: 0 30px 60px -20px rgba(40,10,15,.35), 0 12px 24px -12px rgba(40,10,15,.25);
   }
   @media (prefers-color-scheme: dark) {
@@ -61,15 +61,7 @@
   .btn:hover { transform: translateY(-1px); }
   .btn-primary { background: var(--grad); color:#fff; box-shadow: 0 10px 24px -8px rgba(232,96,60,.6); }
   .btn-ghost { color:#fff; border: 1px solid rgba(255,255,255,.25); }
-  .store { display:inline-flex; align-items:center; gap: 12px; padding: 11px 22px 11px 16px; border-radius: 14px; text-decoration:none;
            background:#fff; color:#111; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); transition: transform .15s ease; }
-  .store:hover { transform: translateY(-1px); }
-  .store svg { width: 28px; height: 28px; flex: none; }
-  .store span { display:flex; flex-direction:column; line-height:1.1; }
-  .store small { font-size: 12px; font-weight: 500; }
-  .store strong { font: 700 21px/1.1 var(--round); letter-spacing: -.3px; }
-  .soon { display:none; font-size: 14px; color: rgba(255,255,255,.7); margin: 14px 0 0; }
-  html[data-launch="soon"] .soon { display:block; }
   .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap: 14px; }
 
   /* ---------- Hero ---------- */
@@ -87,8 +79,9 @@
   .hero .eyebrow { color: #ffb48f; }
   .hero h1 { font-size: clamp(42px, 6.4vw, 76px); font-weight: 700; }
   .hero h1 .warm { background: linear-gradient(90deg, #ffb35c, #ff7a52 55%, #ff6b74); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero .lede { color: rgba(255,255,255,.78); margin: 22px 0 30px; }
-  .hero .fine { font-size: 14px; color: rgba(255,255,255,.6); margin-top: 18px; }
+  .hero .lede { color: rgba(255,255,255,.78); margin: 22px 0 22px; }
+  .soon { font-size: 15px; color: rgba(255,255,255,.66); margin: 0 0 18px; max-width: 34em; text-wrap: balance; }
+  .final .soon { margin: 0 auto; }
   .orbit { position:absolute; left:50%; top:50%; border-radius:50%; border: 1px solid rgba(255,190,150,.16); transform: translate(-50%,-50%); }
   .orbit.o1 { width: 440px; height: 440px; } .orbit.o2 { width: 620px; height: 620px; border-color: rgba(255,190,150,.09); }
   .dot { position:absolute; width:10px; height:10px; border-radius:50%; box-shadow: 0 0 14px currentColor; }
@@ -104,7 +97,7 @@
   @media (min-width: 901px) { .hero h1 { font-size: clamp(40px, 4.4vw, 58px); } }
   @media (min-width: 1180px) { .hero h1 .warm { white-space: nowrap; } }
   @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 64px; gap: 28px; }
+    .hero .wrap { grid-template-columns: minmax(0,1fr); padding-top: 48px; padding-bottom: 64px; gap: 28px; }
     .stage { grid-template-columns: 1fr; justify-items: center; } .chips { width: 100%; max-width: 330px; } .chip:nth-child(2) { margin-left: 0; } .orbit.o2 { display:none; }
   }
 
@@ -264,7 +257,7 @@
            background: radial-gradient(900px 500px at 50% 0%, #6a2420 0%, transparent 65%), linear-gradient(180deg, var(--wine), var(--night)); }
   .final img.mark { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 26px; box-shadow: 0 18px 40px -12px rgba(232,96,60,.6); }
   .final h2 { font-size: clamp(36px, 5.4vw, 62px); }
-  .final .lede { color: rgba(255,255,255,.75); margin: 18px auto 32px; }
+  .final .lede { color: rgba(255,255,255,.75); margin: 18px auto 14px; }
   .final .cta-row { justify-content:center; }
 
   /* ---------- Footer ---------- */
@@ -274,6 +267,23 @@
   footer a:hover { color:#fff; text-decoration: underline; }
   footer .links { display:flex; flex-wrap:wrap; gap: 8px 22px; margin-left:auto; }
   footer .legal { flex-basis: 100%; font-size: 12.5px; color: rgba(255,255,255,.4); }
+
+  /* ---------- Phones and small tablets: one centered column ---------- */
+  @media (max-width: 900px) {
+    .hero .wrap > div:first-child, .feature .copy, .steps .wrap > div:first-child, .driving .head, .sos .wrap > div:last-child,
+    .panel .ph, .duo .head, .pricing .head, footer .wrap { text-align: center; }
+    .lede, .soon { margin-left: auto; margin-right: auto; }
+    .points, .steps ol { max-width: 440px; margin-left: auto; margin-right: auto; gap: 26px; }
+    .points li, .steps li { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .ways { text-align: center; }
+    .card, .rule-card { text-align: center; } .card .ic { margin-left: auto; margin-right: auto; }
+    .plan h3, .plan .sub { text-align: center; } .plan ul { max-width: 360px; margin: 0 auto; }
+    .plan .fine { text-align: center; }
+    .cta-row { flex-direction: column; align-items: stretch; width: 100%; max-width: 300px; margin: 0 auto; }
+    .cta-row .btn { justify-content: center; }
+    .final .cta-row { align-items: stretch; }
+    footer .wrap { justify-content: center; } footer .links { margin-left: 0; justify-content: center; } footer .brand { justify-content: center; }
+  }
 
   /* ---------- Reveal on scroll ---------- */
   .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -307,15 +317,10 @@
         <span class="eyebrow">The family locator for iPhone</span>
         <h1>Always close, <span class="warm">wherever you are.</span></h1>
         <p class="lede">Kinway puts your family on one private live map, lets you know when they get there safely, and helps everyone drive a little better. Your data is never sold.</p>
+        <p class="soon">Coming soon to the App Store for iPhone. Free to download; Kinway Family is optional.</p>
         <div class="cta-row">
-          <a class="store js-store" href="#download" aria-label="Download Kinway on the App Store">
-            <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 8v8m-3.5-3.5L14 16l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span><small>Download on the</small><strong>App Store</strong></span>
-          </a>
           <a class="btn btn-ghost" href="#features">See how it works</a>
         </div>
-        <p class="fine">Free to download. Kinway Family is optional.</p>
-        <p class="soon">Coming soon to the App Store for iPhone.</p>
       </div>
       <div class="stage">
         <div class="orbit o1"></div><div class="orbit o2"></div>
@@ -548,12 +553,6 @@
       <img class="mark" src="img/icon-180.png" alt="" width="96" height="96">
       <h2>Always close, wherever you are.</h2>
       <p class="lede">Bring your family together on one private map.</p>
-      <div class="cta-row">
-        <a class="store js-store" href="#download" aria-label="Download Kinway on the App Store">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 8v8m-3.5-3.5L14 16l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><small>Download on the</small><strong>App Store</strong></span>
-        </a>
-      </div>
       <p class="soon">Coming soon to the App Store for iPhone.</p>
     </div>
   </section>
@@ -573,7 +572,8 @@
 </footer>
 
 <script>
-/* App Store link: put the real URL here once Apple approves Kinway, and remove data-launch="soon" from <html>. */
+/* At App Store launch: put the App Store URL here (the nav Download button uses it), and replace the two
+   "Coming soon to the App Store" pills with Apple's official Download on the App Store badge. */
 var APP_STORE_URL = "";
 (function () {
   if (APP_STORE_URL) document.querySelectorAll(".js-store").forEach(function (a) { a.href = APP_STORE_URL; });
