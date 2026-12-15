@@ -260,6 +260,10 @@
   .final h2 { font-size: clamp(36px, 5.4vw, 62px); }
   .final .lede { color: rgba(255,255,255,.75); margin: 18px auto 14px; }
   .final .cta-row { justify-content:center; }
+  /* Apple's official badge, unmodified (min. 40px tall; clear space = a quarter of its height). */
+  .store-badge { display:inline-flex; align-self:center; padding: 0; border-radius: 9px; }
+  .store-badge img { display:block; height: 54px; width: auto; }
+  .store-badge:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
   /* ---------- Footer ---------- */
   footer { background: var(--night); color: rgba(255,255,255,.6); font-size: 14.5px; padding: 40px 0 48px; border-top: 1px solid rgba(255,255,255,.06); }
@@ -328,7 +332,7 @@
         <p class="lede">Kinway puts your family on one private live map, lets you know when they get there safely, and helps everyone drive a little better. Your data is never sold.</p>
         <p class="soon">Free on the App Store for iPhone. Kinway Family is optional.</p>
         <div class="cta-row">
-          <a class="btn btn-primary js-store" href="https://apps.apple.com/us/app/kinway-family-locator-gps/id6845699073">Download on the App Store</a>
+          <a class="store-badge js-store" href="https://apps.apple.com/us/app/kinway-family-locator-gps/id6845699073"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
           <a class="btn btn-ghost" href="#features">See how it works</a>
         </div>
       </div>
@@ -567,7 +571,7 @@
       <h2>Always close, wherever you are.</h2>
       <p class="lede">Bring your family together on one private map.</p>
       <p class="soon">Free on the App Store for iPhone.</p>
-      <div class="cta-row" style="justify-content:center"><a class="btn btn-primary js-store" href="https://apps.apple.com/us/app/kinway-family-locator-gps/id6845699073">Download on the App Store</a></div>
+      <div class="cta-row"><a class="store-badge js-store" href="https://apps.apple.com/us/app/kinway-family-locator-gps/id6845699073"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a></div>
     </div>
   </section>
 </main>
