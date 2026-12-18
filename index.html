@@ -176,7 +176,7 @@
   .trio figure { margin:0; display:flex; flex-direction:column; align-items:center; gap: 18px; }
   .trio figcaption { text-align:center; font-size: 15px; color: var(--muted); max-width: 240px; }
   .trio figcaption b { display:block; color: var(--ink); font-size: 16.5px; }
-  .rules { margin-top: 56px; display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rules { margin-top: 56px; display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .rule-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
   .rule-card h3 { font-size: 18px; margin-bottom: 6px; }
   .rule-card p { margin:0; color: var(--muted); font-size: 15.5px; }
@@ -382,6 +382,8 @@
         <p class="lede">Save the places that matter, like Home, School, Work or Grandma's, and Kinway lets you know when someone arrives or leaves. No texts, no “are you there yet?”.</p>
         <ul class="points">
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>“Not there yet” alerts</b><span>Say where someone should be by a set time on school or work days, and hear about it if they aren't.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Tell me when they arrive</b><span>Just once, for any place. Get an alert when they get there, and another if they're not there by the time you set. They always know you asked.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>An honest map</b><span>When a location is old, Kinway says why when it can tell, like a dead battery, Low Power Mode or sharing paused.</span></div></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg></span><div><b>You choose whose alerts you get</b><span>Kids by default, adults only if you pick them. Alerts are Time Sensitive, so they get through Focus.</span></div></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Check-ins and nudges</b><span>Let everyone know you're OK with one tap, or nudge someone to say you're thinking of them.</span></div></li>
         </ul>
@@ -440,6 +442,7 @@
       </div>
       <div class="rules">
         <div class="rule-card reveal"><h3>Speed alerts</h3><p>Hear about it when someone goes over a limit you choose. <span class="tag">Kinway Family</span></p></div>
+        <div class="rule-card reveal"><h3>Learner's permit log</h3><p>For US learner drivers: supervised practice hours, including night hours, logged from the drives Kinway already records, with your state's requirements and a log to print. <span class="tag">Kinway Family</span></p></div>
         <div class="rule-card reveal"><h3>Gentle rules for new drivers</h3><p>Add kids with a kid invite code, then keep sharing and speed alerts on, and cap the speed limit.</p></div>
         <div class="rule-card reveal"><h3>Nobody managed without a yes</h3><p>Admins are told if key settings change. No adult can be managed without agreeing on their own phone.</p></div>
       </div>
@@ -517,6 +520,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Kids 13 and up, with family rules</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited places with arrival and departure alerts</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>“Not there yet” alerts and check-ins</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tell me when they arrive</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SOS and possible-crash detection</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Quiet mode and approximate location</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Meetups</li>
@@ -533,6 +537,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>On My Way: your ETA on their Lock Screen</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Every drive's full report and replay</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Speed alerts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>A learner's permit log (US)</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>30 days of location history</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Up to 5 circles</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Your own custom nudges</li>
