@@ -77,6 +77,8 @@
              radial-gradient(1.3px 1.3px at 38% 44%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 74% 46%, #fff 50%, transparent 51%); }
   .hero .wrap { position: relative; display:grid; grid-template-columns: minmax(0,1fr) auto; gap: 48px; align-items:center; padding-top: 72px; padding-bottom: 88px; }
   .hero .eyebrow { color: #ffb48f; }
+  /* Apple's product names keep Apple's own casing ("iPhone"), even in all-caps labels. */
+  .apple-name { text-transform: none; }
   .hero h1 { font-size: clamp(42px, 6.4vw, 76px); font-weight: 700; }
   .hero h1 .warm { background: linear-gradient(90deg, #ffb35c, #ff7a52 55%, #ff6b74); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero .lede { color: rgba(255,255,255,.78); margin: 22px 0 22px; }
@@ -325,7 +327,7 @@
     <div class="stars"></div>
     <div class="wrap">
       <div>
-        <span class="eyebrow">The family locator for iPhone</span>
+        <span class="eyebrow">The family locator for <span class="apple-name">iPhone</span></span>
         <h1>Always close, <span class="warm">wherever you are.</span></h1>
         <p class="lede">Kinway puts your family on one private live map, lets you know when they get there safely, and helps everyone drive a little better. Your data is never sold.</p>
         <p class="soon">Free on the App Store for iPhone. Kinway Family is optional.</p>
